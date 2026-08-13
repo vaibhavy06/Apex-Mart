@@ -32,7 +32,7 @@ export async function authenticate(req: AuthenticatedRequest, res: Response, nex
     }
 
     const payload = verifyAccessToken(token);
-    const user = await prisma.user.findUnique({
+    let user = await prisma.user.findUnique({
       where: { id: payload.userId },
       select: {
         id: true,
@@ -50,8 +50,29 @@ export async function authenticate(req: AuthenticatedRequest, res: Response, nex
       },
     });
 
+    // Fallback: If database was re-seeded or user ID migrated, lookup by email from JWT payload
+    if (!user && payload.email) {
+      user = await prisma.user.findUnique({
+        where: { email: payload.email },
+        select: {
+          id: true,
+          email: true,
+          name: true,
+          role: true,
+          avatarUrl: true,
+          sellerProfile: {
+            select: {
+              id: true,
+              storeName: true,
+              isVerified: true,
+            },
+          },
+        },
+      });
+    }
+
     if (!user) {
-      return next(new AppError('User belonging to this token no longer exists', 401));
+      return next(new AppError('User belonging to this token no longer exists. Please log in again.', 401));
     }
 
     req.user = {
@@ -97,8 +118,10 @@ export function optionalAuth(req: AuthenticatedRequest, _res: Response, next: Ne
   try {
     const decoded = verifyAccessToken(token);
     prisma.user
-      .findUnique({
-        where: { id: decoded.userId },
+      .findFirst({
+        where: {
+          OR: [{ id: decoded.userId }, ...(decoded.email ? [{ email: decoded.email }] : [])],
+        },
         select: {
           id: true,
           email: true,

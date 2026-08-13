@@ -173,7 +173,7 @@ export class AuthService {
       throw new AppError('Invalid or expired refresh token. Please sign in again.', 401);
     }
 
-    const user = await prisma.user.findUnique({
+    let user = await prisma.user.findUnique({
       where: { id: payload.userId },
       select: {
         id: true,
@@ -191,12 +191,32 @@ export class AuthService {
       },
     });
 
+    if (!user && payload.email) {
+      user = await prisma.user.findUnique({
+        where: { email: payload.email },
+        select: {
+          id: true,
+          email: true,
+          name: true,
+          role: true,
+          avatarUrl: true,
+          sellerProfile: {
+            select: {
+              id: true,
+              storeName: true,
+              isVerified: true,
+            },
+          },
+        },
+      });
+    }
+
     if (!user) {
-      throw new AppError('User not found', 401);
+      throw new AppError('User not found. Please log in again.', 401);
     }
 
     // Invalidate previous refresh token and issue rotated new pair
-    await invalidateRefreshToken(payload.userId, token);
+    await invalidateRefreshToken(user.id, token);
 
     const tokenPayload = {
       userId: user.id,
