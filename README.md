@@ -1,5 +1,6 @@
 # 🛒 ApexMart — Production-Grade Full-Stack E-Commerce Platform
 
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Live_Demo-000000.svg?style=flat&logo=vercel)](https://apexmart-ecommerce.vercel.app)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18.3-61dafb.svg?style=flat&logo=react)](https://reactjs.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg?style=flat&logo=node.js)](https://nodejs.org/)
@@ -11,6 +12,8 @@
 [![Docker Ready](https://img.shields.io/badge/Docker-Compose-2496ED.svg?style=flat&logo=docker)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+> 🚀 **Live Demo**: **[https://apexmart-ecommerce.vercel.app](https://apexmart-ecommerce.vercel.app)**
+> 
 > **ApexMart** is an enterprise-grade, full-stack multi-vendor e-commerce platform architected to mirror modern e-commerce giants like Amazon and Flipkart. Built with high performance, scalability, and clean modular code in mind, it provides a seamless shopping experience for customers, an operational workspace for sellers, and sales telemetry for administrators.
 
 ---
